@@ -1,0 +1,329 @@
+@use "../styles/mixins" as *;
+
+/* Proveedor institucional B2B, sobrio. Blanco, tinta y gris; coral de marca solo en la acción principal. */
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #101418;
+  --ink2: #4a5059;
+  --line: #dadde2;
+  --gray: #f1f2f4;
+  --dark: #101418;
+  --coral: #c8323f;
+  --coral-h: #ae2733;
+  --hdr: 56px;
+
+  @include desk {
+    --hdr: 72px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: var(--hdr);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid #2f6feb;
+  outline-offset: 2px;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+h1 {
+  font-size: clamp(32px, 9vw, 40px);
+  font-weight: 700;
+  @include desk {
+    font-size: clamp(44px, 4.4vw, 62px);
+  }
+}
+
+h2 {
+  font-size: clamp(28px, 8vw, 34px);
+  font-weight: 700;
+  @include desk {
+    font-size: clamp(36px, 3.2vw, 48px);
+  }
+}
+
+h3 {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.lead {
+  font-size: 17px;
+  color: var(--ink2);
+  @include desk {
+    font-size: 19px;
+  }
+}
+
+/* Botones */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  font-weight: 650;
+  font-size: 16px;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  width: 100%;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  @include desk {
+    width: auto;
+    display: inline-flex;
+  }
+}
+
+.btn-p {
+  background: var(--coral);
+  color: #fff;
+  &:hover {
+    background: var(--coral-h);
+  }
+}
+
+.btn-o {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 6px;
+  background: var(--gray);
+  color: var(--ink2);
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+
+.tag-pend {
+  background: #fff0c2;
+  color: #5c4500;
+}
+
+/* Formularios */
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.fld {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    font-weight: 400;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid #9aa1aa;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 0;
+    width: 100%;
+  }
+
+  textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+}
+
+.chk {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+
+  input {
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    flex: none;
+  }
+}
+
+.note {
+  font-size: 14px;
+  padding: 12px 14px;
+  background: #fff6d9;
+  border-left: 3px solid #c99a06;
+  color: #3f3200;
+}
+
+.err {
+  font-size: 14px;
+  color: #b3261e;
+  font-weight: 600;
+}
+
+/* Páginas interiores */
+.page {
+  padding: 28px 20px 40px;
+
+  > h1 {
+    margin-bottom: 10px;
+  }
+
+  @include desk {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 40px 80px;
+  }
+}
+
+/* Bloques apilados de pantalla completa (inicio) */
+.blk {
+  position: sticky;
+  top: var(--hdr);
+  height: max(620px, calc(100svh - var(--hdr)));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  @include desk {
+    height: max(640px, calc(100vh - var(--hdr)));
+  }
+}
+
+.pad {
+  padding: 28px 20px 88px;
+
+  @include desk {
+    padding: 64px $side;
+  }
+}
+
+/* Movimiento: solo con .anim (JS activo y sin reducir movimiento) */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.anim .blk {
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.anim .rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s $ease var(--d, 0s),
+    transform 0.8s $ease var(--d, 0s);
+}
+
+.anim .rv-s {
+  transform: scale(0.88);
+}
+
+.anim .in .rv,
+.anim .rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.anim .w > span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.9s $ease var(--d, 0s);
+}
+
+.anim .in .w > span {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,13 @@
+$desk: 1024px;
+
+@mixin desk {
+  @media (min-width: $desk) {
+    @content;
+  }
+}
+
+/// Margen lateral de escritorio: contenido centrado a 1240px.
+$side: max(40px, calc((100% - 1240px) / 2));
+
+$ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+$ease-io: cubic-bezier(0.7, 0, 0.2, 1);

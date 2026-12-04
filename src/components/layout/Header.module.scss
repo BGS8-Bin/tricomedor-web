@@ -1,0 +1,129 @@
+@use "../../styles/mixins" as *;
+
+.stripe {
+  display: flex;
+  height: 3px;
+
+  i {
+    display: block;
+  }
+}
+
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--hdr);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+
+  @include desk {
+    padding: 0 max(32px, calc((100% - 1240px) / 2));
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+
+  img {
+    display: block;
+  }
+}
+
+.menuBtn {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  @include desk {
+    display: none;
+  }
+}
+
+.dnav {
+  display: none;
+
+  @include desk {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 15px;
+    font-weight: 600;
+
+    a {
+      text-decoration: none;
+    }
+
+    a:not(:global(.btn)):hover,
+    a[aria-current="page"] {
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    :global(.btn) {
+      min-height: 44px;
+      padding: 0 18px;
+      color: #fff;
+    }
+  }
+}
+
+.tel {
+  color: var(--ink2);
+  font-weight: 500;
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.prog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--coral);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+.navList a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navFoot {
+  padding: 24px 20px;
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+
+  p {
+    font-size: 15px;
+    color: var(--ink2);
+    text-align: center;
+  }
+}

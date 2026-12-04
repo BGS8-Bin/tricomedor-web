@@ -1,0 +1,70 @@
+@use "../../styles/mixins" as *;
+
+/* Panel a pantalla completa en móvil (menú y preguntas frecuentes). */
+.sheet {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  background: rgba(16, 20, 24, 0.5);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.panel {
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+:global(.anim) .sheet:not([hidden]) .panel {
+  animation: up 0.4s $ease;
+}
+
+@keyframes up {
+  from {
+    transform: translateY(40px);
+    opacity: 0.4;
+  }
+}
+
+.head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  border-bottom: 1px solid var(--line);
+
+  > div {
+    flex: 1;
+  }
+
+  b {
+    display: block;
+    font-size: 16px;
+  }
+
+  small {
+    font-size: 13px;
+    color: var(--ink2);
+  }
+}
+
+.x {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
