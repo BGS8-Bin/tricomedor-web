@@ -3,8 +3,10 @@
 .fab {
   position: fixed;
   z-index: 40;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  // --cookie-h: altura del banner de cookies mientras está visible.
+  bottom: calc(16px + var(--cookie-h, env(safe-area-inset-bottom, 0px)));
   right: 16px;
+  transition: bottom 0.3s ease;
   height: 52px;
   padding: 0 18px 0 14px;
   display: flex;
@@ -20,7 +22,7 @@
 
   @include desk {
     right: 32px;
-    bottom: 32px;
+    bottom: calc(32px + var(--cookie-h, 0px));
   }
 }
 

@@ -44,5 +44,5 @@ Cada push a `main` ejecuta `.github/workflows/pages.yml`, que corre lint, genera
 - Pasar a Vercel: quitar `output: "export"`, envío real de formularios con Server Actions + Zod + Resend, Vercel BotID y límite de frecuencia.
 - Validación del PDF también en el servidor. El CV viaja solo como adjunto y no se almacena.
 - Vacantes administrables con Keystatic.
-- Mapa de Google Maps, aviso de privacidad, sitemap, schema `LocalBusiness`, redirecciones 301 desde las URLs de Wix.
+- Actualizar secciones 06 y 09 del aviso de privacidad (mencionan Wix y analítica) y su fecha de entrada en vigor. Sitemap, schema `LocalBusiness`, redirecciones 301 desde las URLs de Wix.
 - Cambiar `PREVIEW` a `false` en `src/lib/site.ts` al publicar en el dominio.

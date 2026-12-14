@@ -1,36 +1,41 @@
 export type Service = { title: string; short: string; detail: string };
 
+// Textos entregados por TriComedor (revisión de diciembre de 2026).
 export const SERVICES: Service[] = [
   {
-    title: "Comedor industrial",
+    title: "Comedores industriales",
     short: "Para plantas y fábricas",
     detail:
-      "Operación completa del comedor de su planta: menú, cocina, personal de línea e inocuidad en sus instalaciones.",
+      "Diseñamos, implementamos y administramos comedores industriales de su planta; ofreciendo soluciones adaptadas a su capacidad, horarios, presupuesto y necesidades operativas.",
   },
   {
-    title: "Cafeterías",
-    short: "Hospitales, escuelas y oficinas",
-    detail: "Servicio de cafetería para instituciones y centros de convenciones.",
-  },
-  {
-    title: "Servicio ejecutivo",
-    short: "Juntas, despachos y consultorios",
+    title: "Cafeterías institucionales y corporativas",
+    short: "Empresas, hospitales, escuelas y oficinas",
     detail:
-      "Alimentos para comités, juntas y áreas directivas, y catering para oficinas, despachos y consultorios.",
+      "Desarrollamos y operamos cafeterías adaptadas a las necesidades de empresas, hospitales, instituciones educativas, oficinas y centros de convenciones, ofreciendo productos de calidad y una atención profesional.",
   },
   {
-    title: "Complementos",
-    short: "Box lunch y coffee break",
-    detail: "Box lunch, coffee break, máquinas vending, buffet o self service y días temáticos.",
+    title: "Servicios ejecutivos y catering corporativo",
+    short: "Reuniones, juntas directivas y eventos",
+    detail:
+      "Ofrecemos soluciones gastronómicas especializadas para reuniones de trabajo, juntas directivas, eventos empresariales y ocasiones especiales, cuidando la presentación, calidad y puntualidad de cada servicio.",
   },
   {
-    title: "Nutrición",
-    short: "Asesoría y planes personalizados",
-    detail: "Asesoría de nutrición y planes personalizados para sus colaboradores.",
+    title: "Servicios complementarios y eventos especiales",
+    short: "Jornadas especiales y eventos masivos",
+    detail:
+      "Complementamos nuestros servicios de alimentación con alternativas flexibles para atender necesidades extraordinarias, jornadas especiales, eventos masivos y actividades de integración empresarial.",
   },
   {
-    title: "Equipamiento",
-    short: "Equipo de grado alimenticio",
-    detail: "Arrendamiento, financiamiento o venta de equipo y mobiliario para su comedor.",
+    title: "Nutrición y bienestar corporativo",
+    short: "Alimentación para el bienestar de su personal",
+    detail:
+      "Desarrollamos soluciones de alimentación orientadas al bienestar de los colaboradores, considerando las características de cada población laboral, sus necesidades nutricionales y las condiciones de su jornada de trabajo.",
+  },
+  {
+    title: "Infraestructura y equipamiento industrial",
+    short: "Implementación, ampliación y modernización",
+    detail:
+      "Ofrecemos soluciones de infraestructura y equipamiento para la implementación, ampliación y modernización de comedores industriales, considerando las necesidades técnicas, operativas y financieras de cada proyecto.",
   },
 ];

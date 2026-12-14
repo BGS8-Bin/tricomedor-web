@@ -21,6 +21,7 @@ export const SITE = {
 
 export const NAV = [
   { href: "/servicios/", label: "Servicios" },
+  { href: "/galeria/", label: "Galería" },
   { href: "/preguntas-frecuentes/", label: "Preguntas frecuentes" },
   { href: "/vacantes/", label: "Vacantes" },
   { href: "/contacto/", label: "Contacto" },

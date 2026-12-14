@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { asset, PREVIEW, SITE } from "@/lib/site";
+import { CookiePrefsLink } from "./CookieConsent";
 import s from "./Footer.module.scss";
 
 export function Footer() {
@@ -28,13 +29,15 @@ export function Footer() {
         <div>
           <h3>Sitio</h3>
           <p>
-            <Link href="/servicios/">Servicios</Link> · <Link href="/vacantes/">Vacantes</Link> ·{" "}
+            <Link href="/servicios/">Servicios</Link> · <Link href="/galeria/">Galería</Link> ·{" "}
+            <Link href="/vacantes/">Vacantes</Link> ·{" "}
             <Link href="/contacto/">Contacto</Link> · <Link href="/preguntas-frecuentes/">Preguntas frecuentes</Link>
           </p>
         </div>
       </div>
       <p className={s.legal}>
-        © {new Date().getFullYear()} TriComedor · <Link href="/aviso-de-privacidad/">Aviso de privacidad</Link>
+        © {new Date().getFullYear()} TriComedor · <Link href="/aviso-de-privacidad/">Aviso de privacidad</Link> ·{" "}
+        <CookiePrefsLink className={s.linkBtn} />
         {PREVIEW && (
           <>
             <br />

@@ -39,7 +39,6 @@ export function Header() {
               {n.label}
             </Link>
           ))}
-          <span className={s.tel}>{SITE.phone}</span>
           <Link className="btn btn-p" href="/contacto/">
             Solicitar propuesta
           </Link>

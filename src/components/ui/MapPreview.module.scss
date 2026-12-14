@@ -11,6 +11,32 @@
     height: 420px;
   }
 
+  .off {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    padding: 20px;
+    text-align: center;
+    color: var(--ink2);
+
+    b {
+      color: var(--ink);
+    }
+
+    small {
+      font-size: 13px;
+    }
+
+    :global(.btn) {
+      min-height: 44px;
+      padding: 0 22px;
+      color: var(--ink);
+    }
+  }
+
   iframe {
     position: absolute;
     inset: 0;

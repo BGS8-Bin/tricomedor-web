@@ -3,6 +3,7 @@ import { Public_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Motion } from "@/components/layout/Motion";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 import { FaqChat } from "@/components/faq/FaqChat";
 import { PREVIEW } from "@/lib/site";
 import "./globals.scss";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <Footer />
         <FaqChat />
+        <CookieConsent />
         <Motion />
       </body>
     </html>

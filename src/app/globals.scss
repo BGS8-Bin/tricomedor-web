@@ -263,6 +263,23 @@ h3 {
   }
 }
 
+/* Sección de flujo normal (contenido largo que no cabe en una pantalla) */
+.flow {
+  position: relative;
+  z-index: 3;
+}
+
+/* Etiqueta sobre los títulos de sección */
+.eyebrow {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 10px;
+}
+
 .pad {
   padding: 28px 20px 88px;
 

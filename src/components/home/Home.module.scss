@@ -68,7 +68,6 @@
 
 .heroRow {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 8px;
   margin-top: 6px;
 
@@ -103,33 +102,58 @@
   }
 }
 
-/* Bloques en dos columnas (escritorio): título y texto a la izquierda, contenido a la derecha */
-.split {
+
+/* Encabezado de sección: etiqueta, título y texto */
+.hd {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+
   > :global(.lead) {
-    margin: 12px 0 22px;
+    max-width: 640px;
   }
+}
+
+/* Bloques en dos columnas (escritorio): encabezado a la izquierda, contenido a la derecha */
+.split {
+  display: grid;
+  gap: 28px;
 
   @include desk {
-    display: grid;
     grid-template-columns: 5fr 7fr;
     column-gap: 80px;
-    align-content: center;
+    row-gap: 56px;
+    align-items: center;
 
-    > h2 {
+    > .hd {
       grid-column: 1;
-      grid-row: 1;
-      align-self: end;
     }
 
-    > :global(.lead) {
-      grid-column: 1;
-      grid-row: 2;
-      align-self: start;
-      margin: 14px 0 0;
+    > :not(.hd) {
+      grid-column: 2;
+    }
+
+    > .full {
+      grid-column: 1 / -1;
     }
   }
 }
 
+.dark {
+  background: var(--dark);
+  color: #fff;
+
+  :global(.lead),
+  dd {
+    color: #b9c0c8;
+  }
+
+  :global(.eyebrow) {
+    color: #f47d88;
+  }
+}
+
+/* Trayectoria y clientes */
 .clients {
   background: #fff;
 }
@@ -140,7 +164,6 @@
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
-  margin-top: auto;
 
   li {
     background: #fff;
@@ -151,7 +174,7 @@
     grid-column: span 2;
 
     @include desk {
-      height: 150px;
+      height: 140px;
     }
   }
 
@@ -162,12 +185,40 @@
     filter: grayscale(1) contrast(1.05);
     opacity: 0.85;
   }
+}
+
+.pillars {
+  display: grid;
+  gap: 20px;
+
+  li {
+    border-top: 2px solid var(--ink);
+    padding-top: 12px;
+  }
+
+  p {
+    margin-top: 4px;
+    color: var(--ink2);
+  }
 
   @include desk {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    margin: 0;
-    align-self: center;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+}
+
+.motto {
+  font-size: clamp(26px, 7vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--coral);
+
+  @include desk {
+    grid-column: 1 / -1 !important;
+    font-size: clamp(34px, 3vw, 44px);
+    max-width: 900px;
   }
 }
 
@@ -188,11 +239,8 @@
     border-bottom: 1px solid var(--line);
     text-decoration: none;
 
-    @include desk {
-      padding: 20px 0;
-    }
-
     svg {
+      flex: none;
       transition: transform 0.25s ease;
     }
 
@@ -203,45 +251,36 @@
   }
 
   b {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 650;
+    line-height: 1.3;
 
     @include desk {
-      font-size: 22px;
+      font-size: 21px;
     }
-  }
-
-  @include desk {
-    grid-column: 2;
-    grid-row: 1 / 4;
-    align-self: center;
   }
 }
 
 .svcMore {
-  margin-top: auto;
+  margin-top: 10px;
+  order: 3;
 
   @include desk {
-    grid-column: 1;
-    grid-row: 3;
     justify-self: start;
-    align-self: start;
-    margin-top: 28px;
   }
 }
 
-/* Inocuidad */
-.dark {
-  background: var(--dark);
-  color: #fff;
-
-  :global(.lead),
-  dd {
-    color: #b9c0c8;
+@media (max-width: 1023px) {
+  .services .svcMore {
+    display: none;
   }
 }
 
+/* Calidad e inocuidad */
 .safety {
+  display: flex;
+  flex-direction: column;
+
   @include desk {
     flex-direction: row;
   }
@@ -249,84 +288,121 @@
 
 .safetyImg {
   width: 100%;
-  height: 38%;
+  height: 300px;
   object-fit: cover;
   object-position: 30% 40%;
-  flex: none;
   display: block;
 
   @include desk {
-    width: 50%;
-    height: 100%;
+    width: 42%;
+    height: auto;
+    flex: none;
   }
 }
 
 .safetyTxt {
   display: grid;
-  gap: 18px;
+  gap: 28px;
   align-content: start;
 
   @include desk {
     flex: 1;
     align-content: center;
-    padding: 64px $side 64px 72px;
+    padding: 80px $side 80px 72px;
+  }
+}
+
+.checks {
+  display: grid;
+  gap: 0 32px;
+  border-top: 1px solid #39414a;
+
+  li {
+    position: relative;
+    padding: 12px 0 12px 30px;
+    border-bottom: 1px solid #39414a;
+
+    // Marca de verificación (funcional: cada punto es una práctica aplicada)
+    &::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 17px;
+      width: 12px;
+      height: 6px;
+      border-left: 2px solid #8fd19e;
+      border-bottom: 2px solid #8fd19e;
+      transform: rotate(-45deg);
+    }
   }
 
-  dl {
-    margin: 0;
-    display: grid;
-    gap: 14px;
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 
-    > div {
-      border-top: 1px solid #39414a;
-      padding-top: 12px;
-    }
+.iso {
+  border: 1px solid #39414a;
+  padding: 20px;
+  display: grid;
+  gap: 6px;
+
+  p {
+    color: #b9c0c8;
+  }
+}
+
+/* Propuesta de valor */
+.value {
+  background: #fff;
+  display: grid;
+  gap: 32px;
+}
+
+.valueList {
+  margin: 0;
+  display: grid;
+  gap: 0 40px;
+
+  > div {
+    border-top: 1px solid var(--line);
+    padding: 16px 0 20px;
   }
 
   dt {
     font-weight: 650;
+    font-size: 18px;
   }
 
   dd {
-    margin: 2px 0 0;
-    font-size: 15px;
+    margin: 4px 0 0;
+    color: var(--ink2);
   }
-}
 
-:global(.anim) .safetyTxt dl > div {
-  border-top-color: transparent;
-  background:
-    linear-gradient(var(--coral), var(--coral)) 0 0 / 0 1px no-repeat,
-    linear-gradient(#39414a, #39414a) 0 0 / 100% 1px no-repeat;
-  transition:
-    background-size 1s $ease-io var(--d, 0s),
-    opacity 0.8s ease var(--d, 0s),
-    transform 0.8s ease var(--d, 0s);
-}
-
-:global(.anim) :global(.in) .safetyTxt dl > div {
-  background-size:
-    100% 1px,
-    100% 1px;
-}
-
-/* Cómo trabajamos */
-.stepsBlk {
-  background: #fff;
-
-  > :global(.lead) {
-    margin: 10px 0 24px;
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
   }
 
   @include desk {
-    justify-content: center;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    > div {
+      border-top: 2px solid var(--ink);
+    }
   }
+}
+
+/* De la planeación a la operación */
+.stepsBlk {
+  background: var(--gray);
+  display: grid;
+  gap: 32px;
 }
 
 .steps {
   li {
     position: relative;
-    padding: 0 0 22px 28px;
+    padding: 0 0 24px 28px;
 
     &::before {
       content: "";
@@ -350,7 +426,7 @@
       width: 11px;
       height: 11px;
       border: 2px solid var(--ink);
-      background: #fff;
+      background: var(--gray);
     }
   }
 
@@ -362,9 +438,8 @@
 
   @include desk {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 40px;
-    margin-top: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 40px;
 
     li {
       padding: 36px 0 0;
@@ -376,15 +451,16 @@
         bottom: auto;
         width: auto;
         height: 1px;
+        display: block !important;
+      }
+
+      &:nth-child(3n)::before {
+        right: 0;
       }
 
       &::after {
         top: 0;
       }
-    }
-
-    h3 {
-      font-size: 22px;
     }
 
     p {
@@ -413,7 +489,7 @@
   }
 }
 
-:global(.anim) :global(.in) .steps li {
+:global(.anim) .steps:global(.in) li {
   &::before {
     transform: none;
   }
@@ -425,44 +501,63 @@
 }
 
 .stepsCta {
-  margin-top: auto;
-
   @include desk {
-    align-self: flex-start;
-    margin-top: 56px;
+    justify-self: start;
   }
 }
 
-/* Galería */
+/* Experiencia y galería */
 .galBlk {
   background: #fff;
 
-  > :global(.pad) {
-    padding-bottom: 18px;
+  > .hd {
+    padding-bottom: 28px;
 
     @include desk {
-      padding-bottom: 32px;
+      padding-bottom: 40px;
     }
+  }
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  font-weight: 650;
+  color: var(--coral);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  margin-top: 4px;
+
+  svg {
+    transition: transform 0.25s ease;
+  }
+
+  &:hover svg {
+    transform: translateX(6px);
   }
 }
 
 .gal {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
   gap: 2px;
-  flex: 1;
   background: #fff;
 
   @include desk {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: 1fr;
   }
 
   figure {
     margin: 0;
     position: relative;
     overflow: hidden;
+    aspect-ratio: 1;
+
+    @include desk {
+      aspect-ratio: 3 / 4;
+    }
   }
 
   img {
@@ -505,17 +600,11 @@
 
 /* Propuesta rápida */
 .quick {
-  margin-top: auto;
-
   :global(.fld) select {
     border-color: #fff;
   }
 
   @include desk {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    margin: 0;
-    align-self: center;
     grid-template-columns: 1fr 1fr;
 
     :global(.btn) {
@@ -527,8 +616,6 @@
 
 /* Visítenos */
 .visit {
-  position: relative;
-  z-index: 5;
   background: #fff;
   padding: 40px 20px;
   display: grid;

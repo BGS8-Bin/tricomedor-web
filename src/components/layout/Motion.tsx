@@ -31,7 +31,9 @@ export function Motion() {
 
     const hdr = document.querySelector("header");
     const prog = document.querySelector<HTMLElement>("[data-prog]");
-    const blocks = [...document.querySelectorAll<HTMLElement>(".blk")];
+    // Pila de secciones: los .blk se quedan fijos y se escalan cuando la siguiente sección (.blk o .flow) los cubre.
+    const stack = [...document.querySelectorAll<HTMLElement>(".blk, .flow")];
+    const blocks = stack.filter((el) => el.classList.contains("blk"));
     const shades = blocks.map((b) => {
       let sh = b.querySelector<HTMLElement>(":scope > .shade");
       if (!sh) {
@@ -48,7 +50,7 @@ export function Motion() {
       if (prog) prog.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
       const H = hdr?.getBoundingClientRect().bottom ?? 0;
       blocks.forEach((b, i) => {
-        const n = blocks[i + 1];
+        const n = stack[stack.indexOf(b) + 1];
         let p = 0;
         if (n) {
           const r = n.getBoundingClientRect();

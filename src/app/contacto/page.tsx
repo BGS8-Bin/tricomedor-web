@@ -13,6 +13,7 @@ export default function Contacto() {
   return (
     <main className="page">
       <h1>Solicitar propuesta</h1>
+      <p className={p.statement}>Su empresa merece un servicio de alimentación a la altura de sus operaciones.</p>
       <p className={`lead ${p.intro}`}>
         Cuéntenos de su operación. Respondemos de lunes a viernes, de 9:00 a 18:00.
       </p>

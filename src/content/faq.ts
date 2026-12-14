@@ -1,4 +1,5 @@
 import { SITE } from "@/lib/site";
+import { SERVICES } from "./services";
 
 /** Respuestas fijas (sin IA). `answer: null` = pendiente de confirmar por TriComedor. */
 export type FaqItem = { q: string; answer: string | null; list?: string[]; next?: "vacantes" };
@@ -16,14 +17,7 @@ export const FAQ: FaqTopic[] = [
       {
         q: "¿Qué servicios ofrecen?",
         answer: "Ofrecemos:",
-        list: [
-          "Comedor industrial",
-          "Cafeterías",
-          "Servicio ejecutivo",
-          "Box lunch, coffee break, vending y buffet",
-          "Nutrición",
-          "Equipamiento",
-        ],
+        list: SERVICES.map((s) => s.title),
       },
       { q: "¿Desde cuántos comensales dan servicio?", answer: null },
       { q: "¿Cocinan en sitio o llevan los alimentos?", answer: null },
@@ -62,7 +56,11 @@ export const FAQ: FaqTopic[] = [
         q: "¿Su personal está capacitado?",
         answer: "Sí. Capacitamos al personal en manejo de alimentos y servicio al cliente.",
       },
-      { q: "¿Cuentan con certificaciones?", answer: null },
+      {
+        q: "¿Cuentan con certificaciones?",
+        answer:
+          "Actualmente trabajamos en la implementación y certificación de nuestro Sistema de Gestión de Seguridad Alimentaria conforme a ISO 22000.",
+      },
     ],
   },
   {

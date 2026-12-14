@@ -1,0 +1,38 @@
+@use "../../styles/mixins" as *;
+
+.bar {
+  position: fixed;
+  z-index: 45;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 24px rgba(16, 20, 24, 0.12);
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  @include desk {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 16px $side;
+  }
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  :global(.btn) {
+    min-height: 44px;
+    padding: 0 22px;
+  }
+}
