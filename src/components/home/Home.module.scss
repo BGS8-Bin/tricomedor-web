@@ -230,24 +230,43 @@
 .svc {
   border-top: 1px solid var(--ink);
 
-  a {
+  li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  h3 {
+    margin: 0;
+  }
+
+  button {
+    width: 100%;
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 12px;
     padding: 18px 0;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
 
     svg {
-      flex: none;
-      transition: transform 0.25s ease;
+      transition:
+        transform 0.3s $ease,
+        color 0.2s ease;
     }
 
     &:hover svg,
     &:focus-visible svg {
-      transform: translateX(6px);
+      color: var(--coral);
     }
+  }
+
+  .on button svg {
+    transform: rotate(180deg);
+    color: var(--coral);
   }
 
   b {
@@ -261,19 +280,21 @@
   }
 }
 
-.svcMore {
-  margin-top: 10px;
-  order: 3;
+.svcBody {
+  padding: 0 32px 20px 0;
+  color: var(--ink2);
+  animation: open 0.35s $ease;
+}
 
-  @include desk {
-    justify-self: start;
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
   }
 }
 
-@media (max-width: 1023px) {
-  .services .svcMore {
-    display: none;
-  }
+.svcMore {
+  justify-self: start;
 }
 
 /* Calidad e inocuidad */
@@ -359,36 +380,136 @@
   gap: 32px;
 }
 
-.valueList {
-  margin: 0;
+.valueGrid {
   display: grid;
-  gap: 0 40px;
-
-  > div {
-    border-top: 1px solid var(--line);
-    padding: 16px 0 20px;
-  }
-
-  dt {
-    font-weight: 650;
-    font-size: 18px;
-  }
-
-  dd {
-    margin: 4px 0 0;
-    color: var(--ink2);
-  }
-
-  @media (min-width: 640px) {
-    grid-template-columns: 1fr 1fr;
-  }
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 
   @include desk {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-top: 2px solid var(--ink);
+  }
 
-    > div {
-      border-top: 2px solid var(--ink);
+  li {
+    display: grid;
+    align-content: start;
+    border-top: 1px solid var(--line);
+
+    @include desk {
+      border-top: 0;
+      border-left: 1px solid var(--line);
+      padding: 0 20px;
+
+      &:nth-child(4n + 1) {
+        border-left: 0;
+        padding-left: 0;
+      }
+
+      &:nth-child(n + 5) {
+        border-top: 1px solid var(--line);
+      }
     }
+  }
+
+  button {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    padding: 18px 0 12px;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    @include desk {
+      padding-top: 28px;
+      cursor: default;
+    }
+  }
+
+  b {
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.3;
+
+    @include desk {
+      font-size: 18px;
+    }
+  }
+
+  p {
+    display: none;
+    margin: 0 0 16px;
+    font-size: 15px;
+    color: var(--ink2);
+    animation: open 0.35s $ease;
+  }
+
+  .on p {
+    display: block;
+  }
+
+  /* Escritorio: la descripción siempre ocupa su lugar y aparece al pasar el mouse o al enfocar. */
+  @include desk {
+    p {
+      display: block;
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s $ease;
+      animation: none;
+      margin-bottom: 28px;
+    }
+
+    li:hover p,
+    li:focus-within p,
+    .on p {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+.vIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  color: var(--ink2);
+  transition:
+    color 0.4s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* Cambio de color: gris a coral al entrar en pantalla; relleno coral al seleccionar o pasar el mouse. */
+.valueGrid:global(.in) .vIcon {
+  color: var(--coral);
+  transition-delay: var(--d, 0s);
+}
+
+.valueGrid li:hover .vIcon,
+.valueGrid .on .vIcon {
+  color: #fff;
+  background: var(--coral);
+  border-color: var(--coral);
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vIcon {
+    color: var(--coral);
   }
 }
 
@@ -399,104 +520,137 @@
   gap: 32px;
 }
 
-.steps {
-  li {
-    position: relative;
-    padding: 0 0 24px 28px;
+/* Línea de tiempo ligada al scroll (--p de 0 a 1) */
+.tl {
+  position: relative;
+  display: grid;
 
-    &::before {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 8px;
-      bottom: -8px;
-      width: 1px;
-      background: var(--line);
-    }
-
-    &:last-child::before {
-      display: none;
-    }
-
-    &::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 6px;
-      width: 11px;
-      height: 11px;
-      border: 2px solid var(--ink);
-      background: var(--gray);
-    }
-  }
-
-  p {
-    font-size: 15px;
-    color: var(--ink2);
-    margin-top: 2px;
-  }
-
-  @include desk {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 48px 40px;
-
-    li {
-      padding: 36px 0 0;
-
-      &::before {
-        left: 0;
-        right: -40px;
-        top: 6px;
-        bottom: auto;
-        width: auto;
-        height: 1px;
-        display: block !important;
-      }
-
-      &:nth-child(3n)::before {
-        right: 0;
-      }
-
-      &::after {
-        top: 0;
-      }
-    }
-
-    p {
-      font-size: 16px;
-    }
-  }
-}
-
-:global(.anim) .steps li {
-  &::before {
-    transform: scaleY(0);
-    transform-origin: 0 0;
-    transition: transform 0.6s ease var(--d2, 0s);
-    background: var(--ink);
-
-    @include desk {
-      transform: scaleX(0);
-      transform-origin: 0 50%;
-    }
-  }
-
+  /* Riel gris y relleno coral */
+  &::before,
   &::after {
-    transition:
-      background 0.3s ease var(--d, 0s),
-      border-color 0.3s ease var(--d, 0s);
-  }
-}
-
-:global(.anim) .steps:global(.in) li {
-  &::before {
-    transform: none;
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    background: var(--line);
   }
 
   &::after {
     background: var(--coral);
-    border-color: var(--coral);
+    transform: scaleY(var(--p, 1));
+    transform-origin: 0 0;
+  }
+
+  li {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 16px;
+    padding-bottom: 28px;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  h3,
+  p {
+    grid-column: 2;
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s $ease,
+      color 0.3s ease;
+  }
+
+  h3 {
+    margin: 9px 0 0;
+    font-size: 18px;
+    color: var(--ink2);
+  }
+
+  p {
+    margin-top: 4px;
+    font-size: 15px;
+    color: var(--ink2);
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .on {
+    h3 {
+      color: var(--ink);
+    }
+
+    p {
+      opacity: 1;
+      transform: none;
+    }
+
+    .tlNum {
+      color: #fff;
+      background: var(--coral);
+      border-color: var(--coral);
+    }
+  }
+
+  @include desk {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 24px;
+
+    &::before,
+    &::after {
+      left: 0;
+      right: 0;
+      top: 21px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+
+    &::after {
+      transform: scaleX(var(--p, 1));
+    }
+
+    li {
+      grid-template-columns: 1fr;
+      padding: 0;
+    }
+
+    h3,
+    p {
+      grid-column: 1;
+    }
+
+    h3 {
+      margin-top: 20px;
+      font-size: 17px;
+    }
+  }
+}
+
+.tlNum {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--gray);
+  color: var(--ink2);
+  font-weight: 700;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+
+  @include desk {
+    grid-row: auto;
   }
 }
 
