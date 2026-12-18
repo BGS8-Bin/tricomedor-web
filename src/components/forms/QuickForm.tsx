@@ -20,7 +20,7 @@ export function QuickForm({ className }: { className?: string }) {
   }
 
   return (
-    <form className={`form ${className ?? ""}`} onSubmit={onSubmit}>
+    <form className={`form ${className ?? ""}`} onSubmit={onSubmit} data-io>
       <label className="fld rv" style={delay(2)}>
         Número de comensales
         <select name="com" defaultValue={DINERS[1]}>

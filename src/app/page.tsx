@@ -10,15 +10,16 @@ import { CLIENTS } from "@/content/jobs";
 import { GALLERY } from "@/content/gallery";
 import { asset, SITE } from "@/lib/site";
 import { delay } from "@/lib/motion";
+import { ICONS, LineIcon } from "@/components/home/LineIcons";
 import s from "@/components/home/Home.module.scss";
 
 const HEADLINE = "Servicio de comedor industrial para empresas en La Laguna.";
 
 const PILLARS = [
-  { t: "Solidez empresarial", d: "Administración, finanzas y cumplimiento." },
-  { t: "Excelencia operativa", d: "Gastronomía, infraestructura y personal." },
-  { t: "Confianza e inocuidad", d: "Prevención, calidad y mejora continua." },
-];
+  { t: "Solidez empresarial", i: "columns" },
+  { t: "Excelencia operativa", i: "star" },
+  { t: "Confianza e inocuidad", i: "shield" },
+] as const;
 
 const PRACTICES = [
   "Buenas Prácticas de Manufactura",
@@ -51,8 +52,7 @@ export default function Home() {
             ))}
           </h1>
           <p className="lead rv" style={delay(0, 0.55)}>
-            Diseñamos, implementamos y operamos comedores industriales con altos estándares de calidad, inocuidad y
-            eficiencia, adaptándonos a las necesidades de cada organización.
+            Calidad, inocuidad y eficiencia en cada servicio.
           </p>
           <div className={`${s.heroRow} rv`} style={delay(1, 0.55)}>
             <Link className="btn btn-p" href="/contacto/">
@@ -71,10 +71,6 @@ export default function Home() {
           <h2 id="h-tray" className="rv" style={delay(0)}>
             Una trayectoria construida sobre la confianza.
           </h2>
-          <p className="lead rv" style={delay(1)}>
-            La oportunidad de colaborar con organizaciones líderes en sus sectores ha sido parte fundamental de nuestro
-            crecimiento, experiencia y evolución empresarial.
-          </p>
         </div>
         <ul className={s.logos} aria-label="Clientes" data-io>
           {CLIENTS.map((c, i) => (
@@ -85,9 +81,11 @@ export default function Home() {
         </ul>
         <ul className={s.pillars} data-io>
           {PILLARS.map((p, i) => (
-            <li key={p.t} className="rv" style={delay(i)}>
+            <li key={p.t} className="rv" style={delay(i, 0.1, 0.12)}>
+              <span className={s.vIcon}>
+                <LineIcon d={ICONS[p.i]} />
+              </span>
               <h3>{p.t}</h3>
-              <p>{p.d}</p>
             </li>
           ))}
         </ul>
@@ -101,9 +99,6 @@ export default function Home() {
           <h2 id="h-svc" className="rv" style={delay(0)}>
             Servicios
           </h2>
-          <p className="lead rv" style={delay(1)}>
-            Soluciones integrales para empresas e instituciones en Torreón y La Laguna.
-          </p>
         </div>
         <ServiceList />
         <Link className={`btn btn-o ${s.svcMore}`} href="/servicios/">
@@ -123,10 +118,6 @@ export default function Home() {
             <h2 id="h-safe" className="rv" style={delay(0)}>
               La inocuidad no es un complemento. Es parte de nuestra operación.
             </h2>
-            <p className="lead rv" style={delay(1)}>
-              En TriComedor trabajamos bajo una cultura de prevención, control y mejora continua, orientada a proteger
-              la salud de nuestros comensales y fortalecer la confianza de nuestros clientes.
-            </p>
           </div>
           <ul className={s.checks} aria-label="Prácticas de inocuidad" data-io>
             {PRACTICES.map((x, i) => (
@@ -136,11 +127,8 @@ export default function Home() {
             ))}
           </ul>
           <div className={`${s.iso} rv`} data-io>
-            <h3>Comprometidos con estándares internacionales.</h3>
-            <p>
-              Actualmente trabajamos en la implementación y certificación de nuestro Sistema de Gestión de Seguridad
-              Alimentaria conforme a ISO 22000.
-            </p>
+            <b>ISO 22000</b>
+            <p>Sistema de Gestión de Seguridad Alimentaria en implementación y certificación.</p>
           </div>
         </div>
       </section>
@@ -151,10 +139,6 @@ export default function Home() {
           <h2 id="h-val" className="rv" style={delay(0)}>
             Mucho más que un comedor industrial.
           </h2>
-          <p className="lead rv" style={delay(1)}>
-            Integramos experiencia administrativa, comercial y gastronómica para ofrecer soluciones de alimentación con
-            una visión empresarial.
-          </p>
         </div>
         <ValueGrid />
       </section>
@@ -164,9 +148,6 @@ export default function Home() {
           <h2 id="h-steps" className="rv" style={delay(0)}>
             De la planeación a la operación.
           </h2>
-          <p className="lead rv" style={delay(1)}>
-            Una metodología estructurada para cada nuevo proyecto.
-          </p>
         </div>
         <StepsTimeline />
         <Link className={`btn btn-p ${s.stepsCta}`} href="/contacto/">
@@ -180,10 +161,7 @@ export default function Home() {
           <h2 id="h-exp" className="rv" style={delay(0)}>
             Grandes operaciones. Grandes responsabilidades.
           </h2>
-          <p className="lead rv" style={delay(1)}>
-            De la operación diaria a eventos empresariales de gran escala.
-          </p>
-          <Link className={`${s.textLink} rv`} style={delay(2)} href="/galeria/">
+          <Link className={`${s.textLink} rv`} style={delay(1)} href="/galeria/">
             Conozca nuestra experiencia <Arrow />
           </Link>
         </div>
@@ -203,10 +181,6 @@ export default function Home() {
           <h2 id="h-cta" className="rv" style={delay(0)}>
             Su empresa merece un servicio de alimentación a la altura de sus operaciones.
           </h2>
-          <p className="lead rv" style={delay(1)}>
-            Permítanos conocer las necesidades de su organización y desarrollar una propuesta de alimentación
-            industrial diseñada específicamente para su empresa.
-          </p>
         </div>
         <QuickForm className={s.quick} />
       </section>

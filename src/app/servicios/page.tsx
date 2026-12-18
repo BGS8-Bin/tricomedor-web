@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SERVICES } from "@/content/services";
 import { Chevron } from "@/components/ui/Icons";
+import { ICONS, LineIcon } from "@/components/home/LineIcons";
 import p from "@/components/ui/Pages.module.scss";
 
 export const metadata: Metadata = {
@@ -19,6 +20,9 @@ export default function Servicios() {
         {SERVICES.map((sv) => (
           <details key={sv.title} className={`${p.row} ${p.wide} rv`} data-io>
             <summary>
+              <span className={p.sIcon}>
+                <LineIcon d={ICONS[sv.icon]} />
+              </span>
               <b>{sv.title}</b>
               <span>{sv.short}</span>
               <Chevron className={p.chev} />

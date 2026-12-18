@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Chevron } from "@/components/ui/Icons";
 import { SERVICES } from "@/content/services";
+import { ICONS, LineIcon } from "./LineIcons";
 import { delay } from "@/lib/motion";
 import s from "./Home.module.scss";
 
@@ -19,6 +20,9 @@ export function ServiceList() {
           <li key={sv.title} className={`rv ${on ? s.on : ""}`} style={delay(i)}>
             <h3>
               <button type="button" aria-expanded={on} aria-controls={id} onClick={() => setOpen(on ? null : i)}>
+                <span className={s.sIcon}>
+                  <LineIcon d={ICONS[sv.icon]} />
+                </span>
                 <b>{sv.title}</b>
                 <Chevron />
               </button>
