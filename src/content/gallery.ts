@@ -1,15 +1,16 @@
+import { dict } from "@/i18n/dict";
+import type { Lang } from "@/i18n/routes";
+
 export type Photo = { src: string; alt: string; cap: string; pos?: string };
 
-/** Fotos propias de TriComedor. Agregar aquí las que envíe el cliente (en /public/media). */
-export const GALLERY: Photo[] = [
-  { src: "/media/chilaquiles.jpg", alt: "Chilaquiles con queso en charola de la línea de servicio", cap: "Desayuno" },
-  { src: "/media/calabacitas.jpg", alt: "Calabacitas gratinadas con jalapeño", cap: "Guarnición" },
-  { src: "/media/fruta.jpg", alt: "Charola de fruta picada", cap: "Fruta del día" },
-  { src: "/media/aguas.jpg", alt: "Dispensador de aguas frescas", cap: "Aguas frescas", pos: "60% 60%" },
-  {
-    src: "/media/cocinera.jpg",
-    alt: "Cocinera de TriComedor con cofia y cubrebocas en la línea de servicio",
-    cap: "Línea de servicio",
-    pos: "30% 40%",
-  },
+/** Fotos propias de TriComedor (en /public/media). Textos por idioma en i18n: gallery.photos, mismo orden. */
+const FILES: { src: string; pos?: string }[] = [
+  { src: "/media/chilaquiles.jpg" },
+  { src: "/media/calabacitas.jpg" },
+  { src: "/media/fruta.jpg" },
+  { src: "/media/aguas.jpg", pos: "60% 60%" },
+  { src: "/media/cocinera.jpg", pos: "30% 40%" },
 ];
+
+export const gallery = (lang: Lang): Photo[] =>
+  FILES.map((f, i) => ({ ...f, ...dict(lang).gallery.photos[i] }));

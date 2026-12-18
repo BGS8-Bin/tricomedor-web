@@ -2,7 +2,10 @@
 
 import { useRouter, usePathname } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { FAQ, type FaqItem, type FaqTopic, PENDING_TEXT } from "@/content/faq";
+import { faq, type FaqItem, type FaqTopic } from "@/content/faq";
+import { dict } from "@/i18n/dict";
+import { path } from "@/i18n/routes";
+import { useLang } from "@/i18n/useLang";
 import { asset, SITE } from "@/lib/site";
 import { Bubble, Close, Arrow } from "@/components/ui/Icons";
 import { useSheet } from "@/components/ui/useSheet";
@@ -15,22 +18,22 @@ export const OPEN_FAQ_EVENT = "tc:open-faq";
 type Msg = { id: number; who: "bot" | "me"; body: ReactNode };
 type Chip = { label: string; alt?: boolean; run: () => void };
 
-const ALL = FAQ.flatMap((t) => t.items);
 const norm = (v: string) =>
   v
     .toLowerCase()
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9 ]/g, " ");
-const STOP = new Set(
-  "que como cual cuales donde cuando de del la las el los un una y o en a se su sus para por con mi me hay es son tienen dan hacen pueden puedo".split(
-    " ",
-  ),
-);
 
 export function FaqChat() {
   const router = useRouter();
   const pathname = usePathname();
+  const lang = useLang();
+  const d = dict(lang);
+  const t = d.chat;
+  const FAQ = faq(lang);
+  const ALL = FAQ.flatMap((x) => x.items);
+  const STOP = new Set(t.stop.split(" "));
   const chat = useSheet();
   const { show, hide, setOpen, open, panelRef } = chat;
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -77,19 +80,19 @@ export function FaqChat() {
   const flow = {
     topics() {
       setChips(
-        FAQ.map((t) => ({
-          label: t.topic,
+        FAQ.map((x) => ({
+          label: x.topic,
           run: () => {
-            add("me", t.topic);
-            bot(`Estas son las preguntas más comunes sobre ${t.topic.toLowerCase()}:`, () => flow.questions(t));
+            add("me", x.topic);
+            bot(t.topicIntro(x.topic), () => flow.questions(x));
           },
         })),
       );
     },
-    questions(t: FaqTopic) {
+    questions(x: FaqTopic) {
       setChips([
-        ...t.items.map((it) => ({ label: it.q, run: () => flow.answer(it) })),
-        { label: "Otro tema", alt: true, run: () => bot("¿Sobre qué tema tiene dudas?", flow.topics) },
+        ...x.items.map((it) => ({ label: it.q, run: () => flow.answer(it) })),
+        { label: t.otherTopic, alt: true, run: () => bot(t.whichTopic, flow.topics) },
       ]);
     },
     answer(it: FaqItem) {
@@ -97,9 +100,9 @@ export function FaqChat() {
       const body =
         it.answer === null ? (
           <>
-            {PENDING_TEXT}
+            {d.faq.pending}
             <br />
-            <span className="tag tag-pend">Por confirmar</span>
+            <span className="tag tag-pend">{d.faq.pendingTag}</span>
           </>
         ) : (
           <>
@@ -117,20 +120,20 @@ export function FaqChat() {
     },
     after(next?: FaqItem["next"]) {
       const o: Chip[] = [];
-      if (next === "vacantes") o.push({ label: "Ver vacantes", run: () => go("/vacantes/") });
-      o.push({ label: "Solicitar propuesta", run: () => go("/contacto/") });
-      o.push({ label: "Otra pregunta", alt: true, run: () => bot("¿Sobre qué tema?", flow.topics) });
+      if (next === "jobs") o.push({ label: t.seeJobs, run: () => go(path(lang, "jobs")) });
+      o.push({ label: d.nav.cta, run: () => go(path(lang, "contact")) });
+      o.push({ label: t.otherQ, alt: true, run: () => bot(t.whichTopicShort, flow.topics) });
       o.push({
-        label: "Hablar con una persona",
+        label: t.human,
         alt: true,
         run: () => {
-          add("me", "Hablar con una persona");
+          add("me", t.human);
           bot(
             <>
-              Con gusto. Llame al <b>{SITE.phone}</b> o escriba a <b>{SITE.email}</b>, de lunes a viernes de 9:00 a
-              18:00.
+              {t.humanPre} <b>{SITE.phone}</b> {t.humanMid} <b>{SITE.email}</b>
+              {t.humanPost}
             </>,
-            () => setChips([{ label: "Otra pregunta", alt: true, run: () => bot("¿Sobre qué tema?", flow.topics) }]),
+            () => setChips([{ label: t.otherQ, alt: true, run: () => bot(t.whichTopicShort, flow.topics) }]),
           );
         },
       });
@@ -146,10 +149,10 @@ export function FaqChat() {
     show();
     if (!started.current) {
       started.current = true;
-      add("bot", "Hola. Elija un tema o escriba su pregunta y le mostramos la respuesta.");
+      add("bot", t.hello);
       flowRef.current.topics();
     }
-  }, [show, add]);
+  }, [show, add, t.hello]);
 
   useEffect(() => {
     const h = () => openChat();
@@ -167,11 +170,11 @@ export function FaqChat() {
 
   // En el inicio, el botón aparece después del primer bloque.
   useEffect(() => {
-    const update = () => setFabOn(pathname !== "/" || window.scrollY > window.innerHeight * 0.5);
+    const update = () => setFabOn(pathname !== path(lang, "home") || window.scrollY > window.innerHeight * 0.5);
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, [pathname]);
+  }, [pathname, lang]);
 
   function onAsk(e: React.FormEvent) {
     e.preventDefault();
@@ -190,14 +193,14 @@ export function FaqChat() {
       .sort((a, b) => b[1] - a[1])
       .slice(0, 3);
     if (scored.length) {
-      bot("Encontré estas preguntas relacionadas:", () =>
+      bot(t.related, () =>
         setChips([
           ...scored.map(([it]) => ({ label: it.q, run: () => flowRef.current.answer(it) })),
-          { label: "Ninguna de estas", alt: true, run: () => flowRef.current.after() },
+          { label: t.none, alt: true, run: () => flowRef.current.after() },
         ]),
       );
     } else {
-      bot("No encontré una respuesta para eso. Elija un tema o hable con nuestro equipo.", () =>
+      bot(t.notFound, () =>
         flowRef.current.topics(),
       );
     }
@@ -207,7 +210,7 @@ export function FaqChat() {
     <>
       <button className={`${s.fab} ${fabOn ? s.on : ""}`} type="button" onClick={openChat}>
         <Bubble />
-        Preguntas frecuentes
+        {t.fab}
       </button>
 
       <div
@@ -221,10 +224,10 @@ export function FaqChat() {
           <div className={sheet.head}>
             <img src={asset("/media/iso.png")} alt="" width={36} height={34} />
             <div>
-              <b id="chatT">Preguntas frecuentes</b>
-              <small>Respuestas automáticas de TriComedor</small>
+              <b id="chatT">{t.title}</b>
+              <small>{t.subtitle}</small>
             </div>
-            <button className={sheet.x} type="button" onClick={hide} aria-label="Cerrar preguntas">
+            <button className={sheet.x} type="button" onClick={hide} aria-label={t.close}>
               <Close />
             </button>
           </div>
@@ -235,7 +238,7 @@ export function FaqChat() {
               </div>
             ))}
             {typing && (
-              <div className={s.typing} aria-label="Escribiendo">
+              <div className={s.typing} aria-label={t.typing}>
                 <i />
                 <i />
                 <i />
@@ -261,17 +264,17 @@ export function FaqChat() {
           </div>
           <form className={s.ask} onSubmit={onAsk}>
             <label htmlFor="faq-q" className="sr-only">
-              Escriba su pregunta
+              {t.ask}
             </label>
             <input
               id="faq-q"
               data-autofocus
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Escriba su pregunta"
+              placeholder={t.ask}
               autoComplete="off"
             />
-            <button type="submit" aria-label="Enviar pregunta">
+            <button type="submit" aria-label={t.send}>
               <Arrow size={18} />
             </button>
           </form>

@@ -121,3 +121,37 @@
     text-align: center;
   }
 }
+
+/* Grupo derecho: navegación, idioma y menú */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  @include desk {
+    gap: 24px;
+  }
+}
+
+/* Cambio de idioma: visible en celular y en escritorio */
+.lang {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--coral);
+    color: var(--coral);
+  }
+}

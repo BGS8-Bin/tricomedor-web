@@ -1,88 +1,56 @@
+import { dict } from "@/i18n/dict";
+import type { Lang } from "@/i18n/routes";
 import { SITE } from "@/lib/site";
-import { SERVICES } from "./services";
 
 /** Respuestas fijas (sin IA). `answer: null` = pendiente de confirmar por TriComedor. */
-export type FaqItem = { q: string; answer: string | null; list?: string[]; next?: "vacantes" };
+export type FaqItem = { q: string; answer: string | null; list?: string[]; next?: "jobs" };
 export type FaqTopic = { topic: string; items: FaqItem[] };
 
-export const FAQ: FaqTopic[] = [
-  {
-    topic: "Servicio",
-    items: [
-      {
-        q: "¿Qué tipo de empresas atienden?",
-        answer:
-          "Plantas industriales, hospitales, escuelas, oficinas y centros de convenciones en Torreón y La Laguna.",
-      },
-      {
-        q: "¿Qué servicios ofrecen?",
-        answer: "Ofrecemos:",
-        list: SERVICES.map((s) => s.title),
-      },
-      { q: "¿Desde cuántos comensales dan servicio?", answer: null },
-      { q: "¿Cocinan en sitio o llevan los alimentos?", answer: null },
-      {
-        q: "¿Pueden adaptar menús a dietas especiales?",
-        answer:
-          "Contamos con asesoría de nutrición y planes personalizados. Los detalles se revisan para cada operación.",
-      },
-    ],
-  },
-  {
-    topic: "Contratación",
-    items: [
-      {
-        q: "¿Cómo solicito una propuesta?",
-        answer: `Llene el formulario de propuesta, llame al ${SITE.phone} o escriba a ${SITE.email}.`,
-      },
-      { q: "¿Hacen una visita previa?", answer: null },
-      {
-        q: "¿Proporcionan el equipo y mobiliario?",
-        answer:
-          "Sí. Ofrecemos equipo y mobiliario de grado alimenticio en arrendamiento, financiamiento o venta.",
-      },
-      { q: "¿Cuánto tarda el arranque del servicio?", answer: null },
-    ],
-  },
-  {
-    topic: "Inocuidad",
-    items: [
-      {
-        q: "¿Qué prácticas de higiene aplican?",
-        answer:
-          "Aplicamos PEPS (lo primero que entra es lo primero que se usa) y control de contaminación cruzada con áreas y utensilios separados.",
-      },
-      {
-        q: "¿Su personal está capacitado?",
-        answer: "Sí. Capacitamos al personal en manejo de alimentos y servicio al cliente.",
-      },
-      {
-        q: "¿Cuentan con certificaciones?",
-        answer:
-          "Actualmente trabajamos en la implementación y certificación de nuestro Sistema de Gestión de Seguridad Alimentaria conforme a ISO 22000.",
-      },
-    ],
-  },
-  {
-    topic: "Ubicación y horario",
-    items: [
-      { q: "¿En qué ciudades dan servicio?", answer: "En Torreón y el área metropolitana de La Laguna." },
-      { q: "¿Cuál es su horario de atención?", answer: `${SITE.hours}. Teléfono ${SITE.phone}.` },
-      { q: "¿Dónde están sus oficinas?", answer: SITE.address.oneLine },
-    ],
-  },
-  {
-    topic: "Empleo",
-    items: [
-      {
-        q: "¿Cómo aplico a una vacante?",
-        answer:
-          "Entre a Vacantes, elija el puesto y adjunte su CV en PDF. Recursos Humanos lo recibe directamente.",
-        next: "vacantes",
-      },
-      { q: "¿Puedo enviar mi CV si no hay vacantes?", answer: null },
-    ],
-  },
-];
-
-export const PENDING_TEXT = "Esta respuesta la confirmará TriComedor antes de publicar el sitio.";
+export function faq(lang: Lang): FaqTopic[] {
+  const t = dict(lang);
+  const { q, topics } = t.faq;
+  return [
+    {
+      topic: topics.service,
+      items: [
+        { q: q.who, answer: q.whoA },
+        { q: q.what, answer: t.faq.offer, list: t.services.map((s) => s.title) },
+        { q: q.min, answer: null },
+        { q: q.onsite, answer: null },
+        { q: q.diets, answer: q.dietsA },
+      ],
+    },
+    {
+      topic: topics.hiring,
+      items: [
+        { q: q.how, answer: q.howA(SITE.phone, SITE.email) },
+        { q: q.visit, answer: null },
+        { q: q.equip, answer: q.equipA },
+        { q: q.start, answer: null },
+      ],
+    },
+    {
+      topic: topics.safety,
+      items: [
+        { q: q.hygiene, answer: q.hygieneA },
+        { q: q.staff, answer: q.staffA },
+        { q: q.cert, answer: q.certA },
+      ],
+    },
+    {
+      topic: topics.location,
+      items: [
+        { q: q.cities, answer: q.citiesA },
+        { q: q.hours, answer: q.hoursA(t.hours, SITE.phone) },
+        { q: q.where, answer: SITE.address.oneLine },
+      ],
+    },
+    {
+      topic: topics.jobs,
+      items: [
+        { q: q.apply, answer: q.applyA, next: "jobs" },
+        { q: q.cvAny, answer: null },
+      ],
+    },
+  ];
+}

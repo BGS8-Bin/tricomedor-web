@@ -1,17 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { dict } from "@/i18n/dict";
+import { useLang } from "@/i18n/useLang";
 import s from "./Home.module.scss";
-
-// Pasos de TriComedor, con la descripción reducida a una línea (pendiente de aprobación del cliente).
-const STEPS = [
-  { t: "Diagnóstico de necesidades", d: "Comensales, turnos, instalaciones y presupuesto." },
-  { t: "Diseño de la solución", d: "Menús, personal, infraestructura y modelo de servicio." },
-  { t: "Propuesta técnica y económica", d: "Alcances y condiciones claras, a su medida." },
-  { t: "Implementación", d: "Equipamiento, personal, capacitación y abasto." },
-  { t: "Inicio de operaciones", d: "Apertura supervisada con los estándares acordados." },
-  { t: "Seguimiento y mejora continua", d: "Indicadores, satisfacción y calidad en mejora constante." },
-];
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -22,6 +14,7 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 export function StepsTimeline() {
   const ref = useRef<HTMLOListElement>(null);
   const [p, setP] = useState(1);
+  const STEPS = dict(useLang()).home.steps;
 
   useEffect(() => {
     const el = ref.current;

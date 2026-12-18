@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { alternates } from "@/i18n/routes";
 import p from "@/components/ui/Pages.module.scss";
 
 export const metadata: Metadata = {
   title: "Aviso de privacidad",
   description: "Aviso de privacidad integral de TriComedor Industrial Lagunero, S.A. de C.V.",
+  alternates: alternates("privacy"),
 };
 
 // Texto integral entregado por TriComedor (Rev01, 8-dic-2026). No editar sin indicación del cliente o su asesor legal.

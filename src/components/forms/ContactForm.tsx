@@ -2,13 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CITIES, DINERS, FREQUENCY } from "@/content/options";
+import { dict } from "@/i18n/dict";
+import { path } from "@/i18n/routes";
+import { useLang } from "@/i18n/useLang";
 import { PREVIEW } from "@/lib/site";
 import p from "@/components/ui/Pages.module.scss";
 
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [note, setNote] = useState("");
+  const lang = useLang();
+  const d = dict(lang);
+  const t = d.form;
+  const { diners, frequency, cities } = d.options;
 
   // Precarga los tres datos del formulario rápido del inicio (?com=&fre=&ciu=).
   useEffect(() => {
@@ -25,62 +31,60 @@ export function ContactForm() {
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setNote(
-      PREVIEW
-        ? "Vista previa: este formulario todavía no envía. En el sitio final la solicitud llegará al correo que TriComedor designe y se mostrará una confirmación."
-        : "Recibimos su solicitud. Le contactaremos en horario de oficina.",
+      PREVIEW ? t.previewNote : t.okNote,
     );
   }
 
   return (
     <form ref={formRef} className={`form ${p.twoCol}`} onSubmit={onSubmit}>
       <label className="fld">
-        Nombre y empresa
+        {t.nameCompany}
         <input name="nombre" autoComplete="organization" required />
       </label>
       <label className="fld">
-        Correo electrónico
+        {t.email}
         <input name="correo" type="email" autoComplete="email" required />
       </label>
       <label className="fld">
-        Teléfono
+        {t.phone}
         <input name="telefono" type="tel" autoComplete="tel" />
       </label>
       <label className="fld">
-        Número de comensales
+        {t.diners}
         <select name="com">
-          {DINERS.map((o) => (
+          {diners.map((o) => (
             <option key={o}>{o}</option>
           ))}
         </select>
       </label>
       <label className="fld">
-        Frecuencia del servicio
+        {t.frequency}
         <select name="fre">
-          {FREQUENCY.map((o) => (
+          {frequency.map((o) => (
             <option key={o}>{o}</option>
           ))}
         </select>
       </label>
       <label className="fld">
-        Ciudad
+        {t.city}
         <select name="ciu">
-          {CITIES.map((o) => (
+          {cities.map((o) => (
             <option key={o}>{o}</option>
           ))}
         </select>
       </label>
       <label className={`fld ${p.full}`}>
-        Comentarios
+        {t.comments}
         <textarea name="comentarios" />
       </label>
       <label className="chk">
         <input type="checkbox" name="privacidad" required />
         <span>
-          Acepto el <Link href="/aviso-de-privacidad/">aviso de privacidad</Link>.
+          {t.acceptPre} <Link href={path(lang, "privacy")}>{t.acceptLink}</Link>.
         </span>
       </label>
       <button className="btn btn-p" type="submit">
-        Enviar solicitud
+        {t.send}
       </button>
       {note && (
         <p className="note" role="status">

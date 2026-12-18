@@ -2,23 +2,30 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { JOBS } from "@/content/jobs";
+import { dict } from "@/i18n/dict";
+import { path } from "@/i18n/routes";
+import { useLang } from "@/i18n/useLang";
+import type { Dict } from "@/i18n/dict";
 import { PREVIEW } from "@/lib/site";
 import p from "@/components/ui/Pages.module.scss";
 
 const MAX_MB = 4;
 
 /** Valida en el navegador: tamaño y firma binaria %PDF-. En producción se repite en el servidor. */
-async function checkPdf(f: File | undefined): Promise<string> {
-  if (!f) return "Adjunte su CV en PDF.";
-  if (f.size > MAX_MB * 1024 * 1024) return `El archivo pesa más de ${MAX_MB} MB.`;
+async function checkPdf(f: File | undefined, t: Dict["jobs"]): Promise<string> {
+  if (!f) return t.errNoCv;
+  if (f.size > MAX_MB * 1024 * 1024) return t.errSize(MAX_MB);
   const head = new TextDecoder().decode(await f.slice(0, 5).arrayBuffer());
-  if (head !== "%PDF-") return "El archivo no es un PDF válido.";
+  if (head !== "%PDF-") return t.errPdf;
   return "";
 }
 
 export function JobsSection() {
-  const [vac, setVac] = useState(JOBS[0]?.title ?? "Solicitud general");
+  const lang = useLang();
+  const d = dict(lang);
+  const t = d.jobs;
+  const JOBS = t.list;
+  const [vac, setVac] = useState(JOBS[0]?.title ?? t.general);
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const nameRef = useRef<HTMLInputElement>(null);
@@ -36,19 +43,17 @@ export function JobsSection() {
     setNote("");
     const f = new FormData(e.currentTarget);
     let m = "";
-    if (!String(f.get("nombre")).trim()) m = "Escriba su nombre completo.";
-    else if (!/^\S+@\S+\.\S+$/.test(String(f.get("correo")))) m = "Escriba un correo válido.";
-    else if (!String(f.get("telefono")).trim()) m = "Escriba un teléfono de contacto.";
-    else m = await checkPdf(f.get("cv") instanceof File && (f.get("cv") as File).size ? (f.get("cv") as File) : undefined);
-    if (!m && !f.get("privacidad")) m = "Acepte el aviso de privacidad para continuar.";
+    if (!String(f.get("nombre")).trim()) m = t.errName;
+    else if (!/^\S+@\S+\.\S+$/.test(String(f.get("correo")))) m = t.errEmail;
+    else if (!String(f.get("telefono")).trim()) m = t.errPhone;
+    else m = await checkPdf(f.get("cv") instanceof File && (f.get("cv") as File).size ? (f.get("cv") as File) : undefined, t);
+    if (!m && !f.get("privacidad")) m = t.errPrivacy;
     if (m) {
       setError(m);
       return;
     }
     setNote(
-      PREVIEW
-        ? "Vista previa: el CV se validó en su dispositivo, pero aún no se envía. En el sitio final llegará como adjunto al correo de Recursos Humanos, sin guardarse en el servidor."
-        : "Recibimos su solicitud. Recursos Humanos se pondrá en contacto con usted.",
+      PREVIEW ? t.previewNote : t.okNote,
     );
   }
 
@@ -58,43 +63,43 @@ export function JobsSection() {
         {JOBS.map((j) => (
           <div key={j.title} className={`${p.job} rv`} data-io>
             <h3>
-              {j.title} {j.example && <span className="tag">Ejemplo</span>}
+              {j.title} {j.example && <span className="tag">{t.example}</span>}
             </h3>
             <small>{j.meta}</small>
             <button type="button" onClick={() => apply(j.title)}>
-              Postularme →
+              {t.apply}
             </button>
           </div>
         ))}
       </div>
 
       <h2 id="aplicar" ref={titleRef} className={p.formTitle}>
-        Enviar solicitud
+        {t.formTitle}
       </h2>
       <form className={`form ${p.twoCol}`} onSubmit={onSubmit} noValidate>
         <label className="fld">
-          Nombre completo
+          {d.form.fullName}
           <input ref={nameRef} name="nombre" autoComplete="name" required />
         </label>
         <label className="fld">
-          Correo electrónico
+          {d.form.email}
           <input name="correo" type="email" autoComplete="email" required />
         </label>
         <label className="fld">
-          Teléfono
+          {d.form.phone}
           <input name="telefono" type="tel" autoComplete="tel" required />
         </label>
         <label className="fld">
-          Vacante
+          {t.position}
           <select name="vacante" value={vac} onChange={(e) => setVac(e.target.value)}>
             {JOBS.map((j) => (
               <option key={j.title}>{j.title}</option>
             ))}
-            <option>Solicitud general</option>
+            <option>{t.general}</option>
           </select>
         </label>
         <label className={`fld ${p.full}`}>
-          CV en PDF (máximo {MAX_MB} MB)
+          {t.cv(MAX_MB)}
           <input name="cv" type="file" accept="application/pdf,.pdf" required />
         </label>
         {error && (
@@ -105,11 +110,11 @@ export function JobsSection() {
         <label className="chk">
           <input type="checkbox" name="privacidad" required />
           <span>
-            Acepto el <Link href="/aviso-de-privacidad/">aviso de privacidad</Link>.
+            {d.form.acceptPre} <Link href={path(lang, "privacy")}>{d.form.acceptLink}</Link>.
           </span>
         </label>
         <button className="btn btn-p" type="submit">
-          Enviar solicitud
+          {d.form.send}
         </button>
         {note && (
           <p className="note" role="status">

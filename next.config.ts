@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   basePath,
   images: { unoptimized: true },
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  // Dos layouts raíz (español e inglés): el 404 global no depende de ninguno.
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

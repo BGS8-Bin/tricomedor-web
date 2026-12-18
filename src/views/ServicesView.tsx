@@ -1,23 +1,25 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { SERVICES } from "@/content/services";
 import { Chevron } from "@/components/ui/Icons";
 import { ICONS, LineIcon } from "@/components/home/LineIcons";
+import { dict } from "@/i18n/dict";
+import { path, type Lang } from "@/i18n/routes";
+import { pageMeta, type ViewProps } from "./meta";
 import p from "@/components/ui/Pages.module.scss";
 
-export const metadata: Metadata = {
-  title: "Servicios de comedor industrial y cafeterías",
-  description:
-    "Comedores industriales, cafeterías institucionales, catering corporativo, eventos, nutrición y equipamiento para empresas en Torreón y La Laguna.",
+export const servicesMeta = (lang: Lang) => {
+  const t = dict(lang).servicesPage;
+  return pageMeta("services", t.metaTitle, t.metaDesc);
 };
 
-export default function Servicios() {
+export function ServicesView({ lang }: ViewProps) {
+  const d = dict(lang);
+  const t = d.servicesPage;
   return (
     <main className="page">
-      <h1>Servicios</h1>
-      <p className={`lead ${p.intro}`}>Soluciones integrales para empresas e instituciones en Torreón y La Laguna.</p>
+      <h1>{t.title}</h1>
+      <p className={`lead ${p.intro}`}>{t.intro}</p>
       <div className={p.rows}>
-        {SERVICES.map((sv) => (
+        {d.services.map((sv) => (
           <details key={sv.title} className={`${p.row} ${p.wide} rv`} data-io>
             <summary>
               <span className={p.sIcon}>
@@ -31,9 +33,9 @@ export default function Servicios() {
           </details>
         ))}
       </div>
-      <p className={p.statement}>Grandes operaciones requieren grandes soluciones.</p>
-      <Link className="btn btn-p" href="/contacto/">
-        Solicitar propuesta
+      <p className={p.statement}>{t.statement}</p>
+      <Link className="btn btn-p" href={path(lang, "contact")}>
+        {d.nav.cta}
       </Link>
     </main>
   );

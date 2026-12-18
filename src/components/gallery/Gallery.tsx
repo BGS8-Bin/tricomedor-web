@@ -7,12 +7,15 @@ import { Close } from "@/components/ui/Icons";
 import { useSheet } from "@/components/ui/useSheet";
 import sheet from "@/components/ui/Sheet.module.scss";
 import p from "@/components/ui/Pages.module.scss";
+import { dict } from "@/i18n/dict";
+import { useLang } from "@/i18n/useLang";
 
 /** Cuadrícula de fotos con visor ampliado (Escape cierra; flechas cambian de foto). */
 export function Gallery({ photos }: { photos: Photo[] }) {
   const viewer = useSheet();
   const { open, show, hide, panelRef } = viewer;
   const [idx, setIdx] = useState(0);
+  const t = dict(useLang()).gallery;
   const n = photos.length;
   const cur = photos[idx];
 
@@ -37,7 +40,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
                 setIdx(i);
                 show();
               }}
-              aria-label={`Ampliar: ${ph.alt}`}
+              aria-label={`${t.enlarge}: ${ph.alt}`}
             >
               <img src={asset(ph.src)} alt="" loading={i > 5 ? "lazy" : undefined} style={{ objectPosition: ph.pos }} />
               <span>{ph.cap}</span>
@@ -50,7 +53,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
         className={`${sheet.sheet} ${p.viewer}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Foto ampliada"
+        aria-label={t.viewer}
         hidden={!open}
         onClick={(e) => {
           if (e.target === e.currentTarget) hide();
@@ -61,7 +64,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
             <span aria-live="polite">
               {idx + 1} / {n}
             </span>
-            <button type="button" onClick={hide} aria-label="Cerrar foto" data-autofocus>
+            <button type="button" onClick={hide} aria-label={t.close} data-autofocus>
               <Close />
             </button>
           </div>
@@ -70,10 +73,10 @@ export function Gallery({ photos }: { photos: Photo[] }) {
           {n > 1 && (
             <div className={p.viewerBar}>
               <button type="button" onClick={() => setIdx((i) => (i - 1 + n) % n)}>
-                Anterior
+                {t.prev}
               </button>
               <button type="button" onClick={() => setIdx((i) => (i + 1) % n)}>
-                Siguiente
+                {t.next}
               </button>
             </div>
           )}

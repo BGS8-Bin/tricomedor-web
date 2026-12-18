@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Chevron } from "@/components/ui/Icons";
-import { SERVICES } from "@/content/services";
+import { dict } from "@/i18n/dict";
+import { useLang } from "@/i18n/useLang";
 import { ICONS, LineIcon } from "./LineIcons";
 import { delay } from "@/lib/motion";
 import s from "./Home.module.scss";
@@ -10,6 +11,7 @@ import s from "./Home.module.scss";
 /** Servicios del inicio: cada uno se despliega en el lugar, sin salir de la página. Uno abierto a la vez. */
 export function ServiceList() {
   const [open, setOpen] = useState<number | null>(null);
+  const SERVICES = dict(useLang()).services;
 
   return (
     <ul className={s.svc} data-io>

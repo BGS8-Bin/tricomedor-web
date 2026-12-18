@@ -3,12 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/site";
 import { Pause, Play } from "@/components/ui/Icons";
+import { dict } from "@/i18n/dict";
+import { useLang } from "@/i18n/useLang";
 import s from "./Home.module.scss";
 
 /** Video de fondo: silenciado y en bucle, con botón de pausa (WCAG 2.2.2). Sin autoplay si se reduce el movimiento. */
 export function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const t = dict(useLang()).video;
 
   useEffect(() => {
     const v = ref.current;
@@ -42,7 +45,7 @@ export function HeroVideo() {
         className={`${s.pause} rv`}
         type="button"
         onClick={toggle}
-        aria-label={playing ? "Pausar video" : "Reproducir video"}
+        aria-label={playing ? t.pause : t.play}
       >
         {playing ? <Pause /> : <Play />}
       </button>
